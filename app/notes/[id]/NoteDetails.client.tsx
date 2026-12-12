@@ -29,8 +29,6 @@ export default function NoteDetailsClient() {
     return <p>Something went wrong.</p>;
   }
 
-  const wasUpdated = note.updatedAt !== note.createdAt;
-
   return (
     <div className={css.container}>
       <div className={css.item}>
@@ -39,11 +37,7 @@ export default function NoteDetailsClient() {
         </div>
         <p className={css.tag}>{note.tag}</p>
         <p className={css.content}>{note.content}</p>
-        <p className={css.date}>
-          {wasUpdated
-            ? `Updated at: ${formatDate(note.updatedAt)}`
-            : `Created at: ${formatDate(note.createdAt)}`}
-        </p>
+        <p className={css.date}>Created at: {formatDate(note.createdAt)}</p>
       </div>
     </div>
   );
